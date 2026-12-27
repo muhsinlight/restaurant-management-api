@@ -60,10 +60,14 @@ public class FoodController {
 
     @PutMapping("update/{id}")
     public ResponseEntity<ApiResponse<Food>> updateFood(@PathVariable Integer id, @RequestBody Food food) {
+        Food updated = foodService.updateFood(id, food);
+        if (updated == null) {
+            return ResponseEntity.notFound().build();
+        }
         ApiResponse<Food> response = new ApiResponse.Builder<Food>()
                 .success(true)
                 .message("Food updated successfully")
-                .data(foodService.updateFood(id, food))
+                .data(updated)
                 .build();
         return ResponseEntity.status(HttpStatus.OK).body(response);
     }

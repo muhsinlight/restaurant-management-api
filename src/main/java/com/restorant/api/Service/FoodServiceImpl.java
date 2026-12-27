@@ -39,11 +39,11 @@ public class FoodServiceImpl implements FoodService {
 
     @Override
     public Food updateFood(Integer id, Food food) {
-        Food dbFood = foodRepository.findById(food.getId()).orElse(null);
+        Food dbFood = findById(id);
         if (dbFood != null) {
             dbFood.setName(food.getName());
             dbFood.setPrice(food.getPrice());
-            foodRepository.save(dbFood);
+            return foodRepository.save(dbFood);
         }
         return null;
     }
